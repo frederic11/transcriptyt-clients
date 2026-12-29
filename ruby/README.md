@@ -1,6 +1,8 @@
 # transcriptyt-client (Ruby)
 
-> Not on RubyGems yet. Until then, use the source from this repository.
+```bash
+gem install transcriptyt-client
+```
 
 ```ruby
 require "transcriptyt-client"
@@ -24,6 +26,6 @@ end
 
 The fallback is **off by default**. It is used only when YouTube blocks the request, it sends the video ID and
 options to Transcriptyt, and it **uses your quota**. The key can also come from `TRANSCRIPTYT_API_KEY`; setting that
-variable alone sends nothing. See the [main README](../README.md) for the behaviour all languages share.
+variable alone sends nothing. See the [main README](https://github.com/frederic11/transcriptyt-clients#readme) for the behaviour all languages share.
 
 Tests: `ruby test/contract_test.rb`.

@@ -1,6 +1,12 @@
 # transcriptyt-client (Java)
 
-> Not on Maven Central yet. Until then, use the source from this repository.
+```xml
+<dependency>
+  <groupId>com.transcriptyt</groupId>
+  <artifactId>transcriptyt-client</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
 
 ```java
 import com.transcriptyt.client.*;

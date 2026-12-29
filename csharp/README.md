@@ -1,6 +1,8 @@
 # Transcriptyt.Client (C#)
 
-> Not on NuGet yet. Until then, use the source from this repository.
+```bash
+dotnet add package Transcriptyt.Client
+```
 
 ```csharp
 using Transcriptyt.Client;

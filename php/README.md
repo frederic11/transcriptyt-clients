@@ -1,6 +1,8 @@
 # transcriptyt/client (PHP)
 
-> Not on Packagist yet. Until then, use the source from this repository.
+```bash
+composer require transcriptyt/client
+```
 
 ```php
 use Transcriptyt\Client\{Snippet, TranscriptException, YouTubeTranscripts};
