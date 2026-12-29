@@ -4,8 +4,7 @@ YouTube transcripts fetched from your own machine, free, in seven languages. If 
 you, each library can continue through the paid [Transcriptyt](https://transcriptyt.com) API,
 but only if you turn that on.
 
-> Python, JavaScript and Go are released. The others work from source and aren't on their package
-> sites yet. None of them is related to the `transcriptyt` packages on npm and PyPI, which belong to another company.
+> All seven are released. None of them is related to the `transcriptyt` packages on npm and PyPI, which belong to another company.
 
 | Directory | Package | Needs |
 |---|---|---|
