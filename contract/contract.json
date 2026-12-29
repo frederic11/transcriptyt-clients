@@ -1,0 +1,2974 @@
+{
+ "version": 1,
+ "api_key": "test_key_NEVER_PRINT_THIS",
+ "requests": {
+  "watch": {
+   "method": "GET",
+   "url": "https://www.youtube.com/watch?v=abcDEF12345"
+  },
+  "watch_with_consent": {
+   "method": "GET",
+   "url": "https://www.youtube.com/watch?v=abcDEF12345",
+   "headers": {
+    "Cookie": "CONSENT=YES+cb.20260101-test"
+   }
+  },
+  "player": {
+   "method": "POST",
+   "url": "https://www.youtube.com/youtubei/v1/player?key=FAKE_innertube-key",
+   "json": {
+    "context": {
+     "client": {
+      "clientName": "ANDROID",
+      "clientVersion": "20.10.38"
+     }
+    },
+    "videoId": "abcDEF12345"
+   }
+  },
+  "track_en": {
+   "method": "GET",
+   "url": "https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=en"
+  },
+  "track_de": {
+   "method": "GET",
+   "url": "https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=de"
+  },
+  "track_en_asr": {
+   "method": "GET",
+   "url": "https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=en&kind=asr"
+  },
+  "track_fr_asr": {
+   "method": "GET",
+   "url": "https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=fr&kind=asr"
+  },
+  "api_fetch": {
+   "method": "POST",
+   "url": "https://api.transcriptyt.com/api/v1/transcript",
+   "json": {
+    "video_id": "abcDEF12345",
+    "languages": [
+     "en"
+    ],
+    "transcript_type": "any",
+    "preserve_formatting": false,
+    "format": "json"
+   }
+  },
+  "api_fetch_custom_host": {
+   "method": "POST",
+   "url": "https://transcripts.example.test/base/api/v1/transcript",
+   "json": {
+    "video_id": "abcDEF12345",
+    "languages": [
+     "en"
+    ],
+    "transcript_type": "any",
+    "preserve_formatting": false,
+    "format": "json"
+   }
+  },
+  "api_fetch_options": {
+   "method": "POST",
+   "url": "https://api.transcriptyt.com/api/v1/transcript",
+   "json": {
+    "video_id": "abcDEF12345",
+    "languages": [
+     "de",
+     "en"
+    ],
+    "transcript_type": "manual",
+    "preserve_formatting": true,
+    "format": "json"
+   }
+  },
+  "api_fetch_ten_languages": {
+   "method": "POST",
+   "url": "https://api.transcriptyt.com/api/v1/transcript",
+   "json": {
+    "video_id": "abcDEF12345",
+    "languages": [
+     "aa",
+     "ab",
+     "af",
+     "am",
+     "ar",
+     "az",
+     "be",
+     "bg",
+     "bn",
+     "bs"
+    ],
+    "transcript_type": "any",
+    "preserve_formatting": false,
+    "format": "json"
+   }
+  },
+  "api_fetch_srt": {
+   "method": "POST",
+   "url": "https://api.transcriptyt.com/api/v1/transcript",
+   "json": {
+    "video_id": "abcDEF12345",
+    "languages": [
+     "en"
+    ],
+    "transcript_type": "any",
+    "preserve_formatting": false,
+    "format": "srt"
+   }
+  },
+  "api_list": {
+   "method": "GET",
+   "url": "https://api.transcriptyt.com/api/v1/transcript/abcDEF12345/list"
+  },
+  "api_metadata": {
+   "method": "GET",
+   "url": "https://api.transcriptyt.com/api/v1/metadata/abcDEF12345"
+  },
+  "api_channel": {
+   "method": "GET",
+   "url": "https://api.transcriptyt.com/api/v1/channel/@example.channel"
+  }
+ },
+ "responses": {
+  "watch_ok": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "<html><script>ytcfg.set({\"INNERTUBE_API_KEY\": \"FAKE_innertube-key\"});</script></html>"
+  },
+  "watch_consent": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "<html><form action=\"https://consent.youtube.com/s\"><input type=\"hidden\" name=\"v\" value=\"cb.20260101-test\"></form></html>"
+  },
+  "watch_consent_no_value": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "<form action=\"https://consent.youtube.com/s\"></form>"
+  },
+  "watch_recaptcha": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "<html><div class=\"g-recaptcha\"></div></html>"
+  },
+  "watch_unknown": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "<html>nothing useful</html>"
+  },
+  "http_429": {
+   "status": 429,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "Too many requests"
+  },
+  "http_500": {
+   "status": 500,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "oops"
+  },
+  "player_ok": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"OK\"}, \"captions\": {\"playerCaptionsTracklistRenderer\": {\"captionTracks\": [{\"baseUrl\": \"https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=en&fmt=srv3\", \"name\": {\"runs\": [{\"text\": \"English\"}]}, \"languageCode\": \"en\", \"isTranslatable\": true}, {\"baseUrl\": \"https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=de\", \"name\": {\"runs\": [{\"text\": \"German\"}]}, \"languageCode\": \"de\", \"isTranslatable\": true}, {\"baseUrl\": \"https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=en&kind=asr\", \"name\": {\"runs\": [{\"text\": \"English (auto-generated)\"}]}, \"languageCode\": \"en\", \"isTranslatable\": true, \"kind\": \"asr\"}, {\"baseUrl\": \"https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=fr&kind=asr\", \"name\": {\"runs\": [{\"text\": \"French (auto-generated)\"}]}, \"languageCode\": \"fr\", \"isTranslatable\": true, \"kind\": \"asr\"}], \"translationLanguages\": [{\"languageCode\": \"es\", \"languageName\": {\"runs\": [{\"text\": \"Spanish\"}]}}]}}}"
+  },
+  "player_potoken": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"OK\"}, \"captions\": {\"playerCaptionsTracklistRenderer\": {\"captionTracks\": [{\"baseUrl\": \"https://www.youtube.com/api/timedtext?v=abcDEF12345&lang=en&exp=xpe\", \"name\": {\"runs\": [{\"text\": \"English\"}]}, \"languageCode\": \"en\", \"isTranslatable\": true}], \"translationLanguages\": [{\"languageCode\": \"es\", \"languageName\": {\"runs\": [{\"text\": \"Spanish\"}]}}]}}}"
+  },
+  "player_no_captions": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"OK\"}}"
+  },
+  "player_bot_curly": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"LOGIN_REQUIRED\", \"reason\": \"Sign in to confirm you’re not a bot\"}}"
+  },
+  "player_bot_straight": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"LOGIN_REQUIRED\", \"reason\": \"Sign in to confirm you're not a bot\"}}"
+  },
+  "player_age": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"LOGIN_REQUIRED\", \"reason\": \"This video may be inappropriate for some users.\"}}"
+  },
+  "player_age_signin": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"LOGIN_REQUIRED\", \"reason\": \"Sign in to confirm your age\"}}"
+  },
+  "player_unavailable": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"ERROR\", \"reason\": \"This video is unavailable\"}}"
+  },
+  "player_unplayable": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"playabilityStatus\": {\"status\": \"UNPLAYABLE\", \"reason\": \"Custom reason\", \"errorScreen\": {\"playerErrorMessageRenderer\": {\"subreason\": {\"runs\": [{\"text\": \"Sub reason\"}]}}}}}"
+  },
+  "track_en": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/xml; charset=utf-8"
+   },
+   "body": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><transcript><text start=\"0\" dur=\"1.54\">Hey &amp;amp; it&amp;#39;s a &amp;lt;i&amp;gt;test&amp;lt;/i&amp;gt; &amp;lt;font&amp;gt;ok&amp;lt;/font&amp;gt;</text><text start=\"1.54\" dur=\"0.5\"/><text start=\"2.5\">Grüße 日本語</text></transcript>"
+  },
+  "track_other": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/xml; charset=utf-8"
+   },
+   "body": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><transcript><text start=\"0.5\" dur=\"2\">Other track</text></transcript>"
+  },
+  "track_empty_body": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/xml; charset=utf-8"
+   },
+   "body": ""
+  },
+  "track_no_cues": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/xml; charset=utf-8"
+   },
+   "body": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><transcript></transcript>"
+  },
+  "track_not_xml": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/xml; charset=utf-8"
+   },
+   "body": "<html>surprise"
+  },
+  "api_transcript": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"video_id\": \"abcDEF12345\", \"language\": \"English\", \"language_code\": \"en\", \"is_generated\": false, \"snippets\": [{\"text\": \"From the paid service\", \"start\": 0.0, \"duration\": 1.5}, {\"text\": \"Grüße & 日本語\", \"start\": 1.5, \"duration\": 2.0}]}"
+  },
+  "api_srt": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/x-subrip; charset=utf-8"
+   },
+   "body": "1\n00:00:00,000 --> 00:00:01,500\nGrüße\n"
+  },
+  "api_list": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"video_id\": \"abcDEF12345\", \"transcripts\": [{\"language\": \"English\", \"language_code\": \"en\", \"is_generated\": false, \"is_translatable\": true, \"translation_languages\": [{\"language\": \"Spanish\", \"language_code\": \"es\"}]}, {\"language\": \"French (auto-generated)\", \"language_code\": \"fr\", \"is_generated\": true, \"is_translatable\": false, \"translation_languages\": null}]}"
+  },
+  "api_metadata": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"video_id\": \"abcDEF12345\", \"title\": \"A made-up video\", \"description\": \"Synthetic\", \"author\": \"Example\", \"channel_id\": \"UCabcdefghijklmnopqrstuv\", \"length_seconds\": 212, \"view_count\": null, \"keywords\": [\"one\"], \"thumbnails\": [{\"url\": \"https://example.test/t.jpg\", \"width\": 120, \"height\": 90}], \"publish_date\": \"2026-01-01\", \"is_live_content\": false, \"is_members_only\": false, \"members_only_reason\": null}"
+  },
+  "api_channel": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"channel_id\": \"UCabcdefghijklmnopqrstuv\", \"handle\": \"example.channel\", \"title\": \"Example Channel\", \"description\": \"\", \"vanity_url\": null, \"subscriber_count_text\": \"1.2K subscribers\", \"video_count\": 3, \"view_count\": null, \"keywords\": [], \"country\": null, \"avatars\": [], \"banners\": [], \"is_family_safe\": true}"
+  },
+  "api_401": {
+   "status": 401,
+   "headers": {
+    "Content-Type": "application/json",
+    "X-Request-ID": "req-0001"
+   },
+   "body": "{\"error\": \"Unauthorized\", \"message\": \"Invalid or expired API key\", \"detail\": null, \"upgrade_url\": null}"
+  },
+  "api_404": {
+   "status": 404,
+   "headers": {
+    "Content-Type": "application/json",
+    "X-Request-ID": "req-0001"
+   },
+   "body": "{\"error\": \"NoTranscriptFound\", \"message\": \"No transcript in the requested language(s).\", \"detail\": null, \"upgrade_url\": null}"
+  },
+  "api_403": {
+   "status": 403,
+   "headers": {
+    "Content-Type": "application/json",
+    "X-Request-ID": "req-0001"
+   },
+   "body": "{\"error\": \"TranscriptsDisabled\", \"message\": \"Transcripts are disabled for this video\", \"detail\": null, \"upgrade_url\": null}"
+  },
+  "api_429": {
+   "status": 429,
+   "headers": {
+    "Content-Type": "application/json",
+    "X-Request-ID": "req-0001",
+    "Retry-After": "86400"
+   },
+   "body": "{\"error\": \"TooManyRequests\", \"message\": \"Monthly limit reached\", \"detail\": null, \"upgrade_url\": \"https://transcriptyt.com/pricing\"}"
+  },
+  "api_429_auth": {
+   "status": 429,
+   "headers": {
+    "Content-Type": "application/json",
+    "X-Request-ID": "req-0001",
+    "Retry-After": "3"
+   },
+   "body": "{\"error\": \"TooManyFailedAuthentications\", \"message\": \"Too many failed attempts\", \"detail\": null, \"upgrade_url\": null}"
+  },
+  "api_503": {
+   "status": 503,
+   "headers": {
+    "Content-Type": "application/json",
+    "X-Request-ID": "req-0001",
+    "Retry-After": "30"
+   },
+   "body": "{\"error\": \"RequestBlocked\", \"message\": \"YouTube is blocking us\", \"detail\": null, \"upgrade_url\": null}"
+  },
+  "api_echoes_key": {
+   "status": 400,
+   "headers": {
+    "Content-Type": "application/json",
+    "X-Request-ID": "req-0001"
+   },
+   "body": "{\"error\": \"BadRequest\", \"message\": \"You sent test_key_NEVER_PRINT_THIS\", \"detail\": null, \"upgrade_url\": null}"
+  },
+  "api_html_502": {
+   "status": 502,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "<html>Bad gateway</html>"
+  },
+  "api_not_json": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "body": "<html>hello</html>"
+  },
+  "api_wrong_shape": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "[1, 2]"
+  },
+  "api_redirect": {
+   "status": 302,
+   "headers": {
+    "Location": "https://elsewhere.example.test/api/v1/transcript"
+   },
+   "body": ""
+  },
+  "connection_refused": {
+   "network_error": "connect"
+  },
+  "timeout": {
+   "network_error": "timeout"
+  }
+ },
+ "cases": [
+  {
+   "name": "direct: manual captions",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en",
+     "response": "track_en"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "source": "youtube",
+     "snippets": [
+      {
+       "text": "Hey & it's a test ok",
+       "start": 0,
+       "duration": 1.54
+      },
+      {
+       "text": "Grüße 日本語",
+       "start": 2.5,
+       "duration": 0
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "direct: works with fallback enabled and sends nothing to Transcriptyt",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en",
+     "response": "track_en"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "source": "youtube",
+     "snippets": [
+      {
+       "text": "Hey & it's a test ok",
+       "start": 0,
+       "duration": 1.54
+      },
+      {
+       "text": "Grüße 日本語",
+       "start": 2.5,
+       "duration": 0
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "direct: preserve formatting",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345",
+    "preserve_formatting": true
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en",
+     "response": "track_en"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "source": "youtube",
+     "snippets": [
+      {
+       "text": "Hey & it's a <i>test</i> ok",
+       "start": 0,
+       "duration": 1.54
+      },
+      {
+       "text": "Grüße 日本語",
+       "start": 2.5,
+       "duration": 0
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "direct: language priority",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345",
+    "languages": [
+     "xx",
+     "de",
+     "en"
+    ]
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_de",
+     "response": "track_other"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "German",
+     "language_code": "de",
+     "is_generated": false,
+     "source": "youtube",
+     "snippets": [
+      {
+       "text": "Other track",
+       "start": 0.5,
+       "duration": 2
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "direct: automatic captions when there are no manual ones",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345",
+    "languages": [
+     "fr"
+    ]
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_fr_asr",
+     "response": "track_other"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "French (auto-generated)",
+     "language_code": "fr",
+     "is_generated": true,
+     "source": "youtube",
+     "snippets": [
+      {
+       "text": "Other track",
+       "start": 0.5,
+       "duration": 2
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "direct: type generated",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345",
+    "type": "generated"
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en_asr",
+     "response": "track_other"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English (auto-generated)",
+     "language_code": "en",
+     "is_generated": true,
+     "source": "youtube",
+     "snippets": [
+      {
+       "text": "Other track",
+       "start": 0.5,
+       "duration": 2
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "direct: consent page",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_consent"
+    },
+    {
+     "request": "watch_with_consent",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en",
+     "response": "track_en"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "source": "youtube",
+     "snippets": [
+      {
+       "text": "Hey & it's a test ok",
+       "start": 0,
+       "duration": 1.54
+      },
+      {
+       "text": "Grüße 日本語",
+       "start": 2.5,
+       "duration": 0
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "direct: a track without cues is an empty transcript",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en",
+     "response": "track_no_cues"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "source": "youtube",
+     "snippets": []
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: consent page twice",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_consent"
+    },
+    {
+     "request": "watch_with_consent",
+     "response": "watch_consent"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "ConsentCookieFailed",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: consent page without a value",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_consent_no_value"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "ConsentCookieFailed",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: language missing",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345",
+    "languages": [
+     "xx"
+    ]
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "NoTranscriptFound",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: type manual missing",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345",
+    "languages": [
+     "fr"
+    ],
+    "type": "manual"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "NoTranscriptFound",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: captions disabled",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_no_captions"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "TranscriptsDisabled",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: video unavailable",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_unavailable"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "VideoUnavailable",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: age restricted",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_age"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "AgeRestricted",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: age restricted, sign-in wording",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_age_signin"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "AgeRestricted",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: unplayable",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_unplayable"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "VideoUnplayable",
+     "source": "youtube",
+     "message_contains": [
+      "Custom reason",
+      "Sub reason"
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: PO token required",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_potoken"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "PoTokenRequired",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: YouTube answers 500",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "http_500"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "YouTubeRequestFailed",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: unknown watch page",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_unknown"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "YouTubeDataUnparsable",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: track is not a transcript",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en",
+     "response": "track_not_xml"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "YouTubeDataUnparsable",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "no fallback: YouTube cannot be reached",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "connection_refused"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "NetworkError",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "blocked: default client raises and sends nothing",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "IpBlocked",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "blocked: an API key in the environment alone does not enable the fallback",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {},
+   "env": {
+    "TRANSCRIPTYT_API_KEY": "test_key_NEVER_PRINT_THIS"
+   },
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "IpBlocked",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "blocked: an API key option alone does not enable the fallback",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "IpBlocked",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "fallback: captcha page",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: 429 on the watch page",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "http_429"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: 429 on the player call",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "http_429"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: bot check, curly apostrophe",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_bot_curly"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: bot check, straight apostrophe",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_bot_straight"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: 429 on the caption download",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en",
+     "response": "http_429"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: empty caption download",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    },
+    {
+     "request": "track_en",
+     "response": "track_empty_body"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: key from the environment",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true
+   },
+   "env": {
+    "TRANSCRIPTYT_API_KEY": "test_key_NEVER_PRINT_THIS"
+   },
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: key option wins over the environment, whitespace trimmed",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "  test_key_NEVER_PRINT_THIS\n"
+   },
+   "env": {
+    "TRANSCRIPTYT_API_KEY": "another_key"
+   },
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: custom API URL",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS",
+    "api_url": "https://transcripts.example.test/base/"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch_custom_host",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: passes the options on",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345",
+    "languages": [
+     "de",
+     "en"
+    ],
+    "type": "manual",
+    "preserve_formatting": true
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch_options",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: sends the first ten languages",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345",
+    "languages": [
+     "aa",
+     "ab",
+     "af",
+     "am",
+     "ar",
+     "az",
+     "be",
+     "bg",
+     "bn",
+     "bs",
+     "ca",
+     "cs"
+    ]
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch_ten_languages",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback: no key is an error before any request",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true
+   },
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "MissingApiKey",
+     "source": "client",
+     "message_contains": [
+      "TRANSCRIPTYT_API_KEY"
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "fallback: malformed key is an error that does not show it",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS\nX-Evil: 1"
+   },
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "InvalidApiKey",
+     "source": "client"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "fallback: API URL with plain http is refused",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS",
+    "api_url": "http://transcripts.example.test"
+   },
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "InvalidApiUrl",
+     "source": "client"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "fallback: API URL with credentials in the URL is refused",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS",
+    "api_url": "https://user:pw@transcripts.example.test"
+   },
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "InvalidApiUrl",
+     "source": "client"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "fallback: API URL with another scheme is refused",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS",
+    "api_url": "ftp://transcripts.example.test"
+   },
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "InvalidApiUrl",
+     "source": "client"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "fallback: API URL with a query is refused",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS",
+    "api_url": "https://transcripts.example.test/?a=1"
+   },
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "InvalidApiUrl",
+     "source": "client"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "fallback fails: quota used up",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_429"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "TooManyRequests",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 429,
+     "retry_after": 86400,
+     "upgrade_url": "https://transcriptyt.com/pricing",
+     "request_id": "req-0001",
+     "message_contains": [
+      "Monthly limit reached",
+      "https://transcriptyt.com/pricing",
+      "86400"
+     ]
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: key rejected",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_401"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "Unauthorized",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 401,
+     "message_contains": [
+      "TRANSCRIPTYT_API_KEY"
+     ]
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: no transcript there either",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_404"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "NoTranscriptFound",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 404
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: captions disabled",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_403"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "TranscriptsDisabled",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 403
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: service blocked too",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_503"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "RequestBlocked",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 503,
+     "retry_after": 30
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: proxy error page",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_html_502"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "HttpError",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 502
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: answer is not JSON",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_not_json"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "InvalidResponse",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 200
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: answer has the wrong shape",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_wrong_shape"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "InvalidResponse",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 200
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: redirects are not followed",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_redirect"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "HttpError",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 302
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: connection refused",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "connection_refused"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "NetworkError",
+     "source": "transcriptyt",
+     "cause": "IpBlocked"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: timeout",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "timeout"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "Timeout",
+     "source": "transcriptyt",
+     "cause": "IpBlocked"
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "fallback fails: key echoed by the server is removed",
+   "op": "fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_fetch",
+     "response": "api_echoes_key"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "BadRequest",
+     "source": "transcriptyt",
+     "cause": "IpBlocked",
+     "status": 400,
+     "message_contains": [
+      "[redacted]"
+     ]
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "list: direct",
+   "op": "list",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_ok"
+    },
+    {
+     "request": "player",
+     "response": "player_ok"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "source": "youtube",
+     "transcripts": [
+      {
+       "language": "English",
+       "language_code": "en",
+       "is_generated": false,
+       "is_translatable": true
+      },
+      {
+       "language": "German",
+       "language_code": "de",
+       "is_generated": false,
+       "is_translatable": true
+      },
+      {
+       "language": "English (auto-generated)",
+       "language_code": "en",
+       "is_generated": true,
+       "is_translatable": true
+      },
+      {
+       "language": "French (auto-generated)",
+       "language_code": "fr",
+       "is_generated": true,
+       "is_translatable": true
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "list: blocked without fallback",
+   "op": "list",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {},
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "IpBlocked",
+     "source": "youtube"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "list: fallback",
+   "op": "list",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "fallback": true,
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "watch",
+     "response": "watch_recaptcha"
+    },
+    {
+     "request": "api_list",
+     "response": "api_list"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "source": "transcriptyt",
+     "transcripts": [
+      {
+       "language": "English",
+       "language_code": "en",
+       "is_generated": false,
+       "is_translatable": true
+      },
+      {
+       "language": "French (auto-generated)",
+       "language_code": "fr",
+       "is_generated": true,
+       "is_translatable": false
+      }
+     ]
+    }
+   },
+   "fallback_events": 1
+  },
+  {
+   "name": "api: transcript",
+   "op": "api_fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: transcript from a URL",
+   "op": "api_fetch",
+   "args": {
+    "video": "https://youtu.be/abcDEF12345?t=10"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "api_fetch",
+     "response": "api_transcript"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "language": "English",
+     "language_code": "en",
+     "is_generated": false,
+     "snippets": [
+      {
+       "text": "From the paid service",
+       "start": 0.0,
+       "duration": 1.5
+      },
+      {
+       "text": "Grüße & 日本語",
+       "start": 1.5,
+       "duration": 2.0
+      }
+     ],
+     "source": "transcriptyt"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: SRT text",
+   "op": "api_fetch_text",
+   "args": {
+    "video": "abcDEF12345",
+    "format": "srt"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "api_fetch_srt",
+     "response": "api_srt"
+    }
+   ],
+   "expect": {
+    "result": "1\n00:00:00,000 --> 00:00:01,500\nGrüße\n"
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: list",
+   "op": "api_list",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "api_list",
+     "response": "api_list"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "source": "transcriptyt",
+     "transcripts": [
+      {
+       "language": "English",
+       "language_code": "en",
+       "is_generated": false,
+       "is_translatable": true
+      },
+      {
+       "language": "French (auto-generated)",
+       "language_code": "fr",
+       "is_generated": true,
+       "is_translatable": false
+      }
+     ]
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: video metadata",
+   "op": "api_metadata",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "api_metadata",
+     "response": "api_metadata"
+    }
+   ],
+   "expect": {
+    "result": {
+     "video_id": "abcDEF12345",
+     "title": "A made-up video",
+     "description": "Synthetic",
+     "author": "Example",
+     "channel_id": "UCabcdefghijklmnopqrstuv",
+     "length_seconds": 212,
+     "view_count": null,
+     "keywords": [
+      "one"
+     ],
+     "thumbnails": [
+      {
+       "url": "https://example.test/t.jpg",
+       "width": 120,
+       "height": 90
+      }
+     ],
+     "publish_date": "2026-01-01",
+     "is_live_content": false,
+     "is_members_only": false,
+     "members_only_reason": null
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: channel metadata",
+   "op": "api_channel",
+   "args": {
+    "channel": "https://www.youtube.com/@example.channel/videos"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "api_channel",
+     "response": "api_channel"
+    }
+   ],
+   "expect": {
+    "result": {
+     "channel_id": "UCabcdefghijklmnopqrstuv",
+     "handle": "example.channel",
+     "title": "Example Channel",
+     "description": "",
+     "vanity_url": null,
+     "subscriber_count_text": "1.2K subscribers",
+     "video_count": 3,
+     "view_count": null,
+     "keywords": [],
+     "country": null,
+     "avatars": [],
+     "banners": [],
+     "is_family_safe": true
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: missing key",
+   "op": "api_fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {},
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "MissingApiKey",
+     "source": "client"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: invalid video ID sends nothing",
+   "op": "api_fetch",
+   "args": {
+    "video": "https://notyoutube.com/watch?v=abcDEF12345"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "InvalidVideoId",
+     "source": "client"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: invalid channel sends nothing",
+   "op": "api_channel",
+   "args": {
+    "channel": "https://www.youtube.com/c/Legacy"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [],
+   "expect": {
+    "error": {
+     "code": "InvalidChannelRef",
+     "source": "client"
+    }
+   },
+   "fallback_events": 0
+  },
+  {
+   "name": "api: too many failed attempts",
+   "op": "api_fetch",
+   "args": {
+    "video": "abcDEF12345"
+   },
+   "client": {
+    "api_key": "test_key_NEVER_PRINT_THIS"
+   },
+   "env": {},
+   "http": [
+    {
+     "request": "api_fetch",
+     "response": "api_429_auth"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "TooManyFailedAuthentications",
+     "source": "transcriptyt",
+     "status": 429,
+     "retry_after": 3,
+     "message_excludes": [
+      "pricing"
+     ]
+    }
+   },
+   "fallback_events": 0
+  }
+ ],
+ "video_ids": [
+  {
+   "input": "abcDEF12345",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": " abcDEF12345 ",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "https://www.youtube.com/watch?v=abcDEF12345&t=1s",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "youtube.com/watch?list=x&v=abcDEF12345",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "https://youtu.be/abcDEF12345?si=x",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "https://m.youtube.com/shorts/abcDEF12345",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "https://www.youtube.com/embed/abcDEF12345?a=1",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "https://www.youtube.com/live/abcDEF12345",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "https://music.youtube.com/watch?v=abcDEF12345",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "https://www.youtube-nocookie.com/embed/abcDEF12345",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "HTTPS://WWW.YOUTUBE.COM/watch?v=abcDEF12345",
+   "output": "abcDEF12345"
+  },
+  {
+   "input": "",
+   "output": null
+  },
+  {
+   "input": "short",
+   "output": null
+  },
+  {
+   "input": "abcDEF123456",
+   "output": null
+  },
+  {
+   "input": "https://notyoutube.com/watch?v=abcDEF12345",
+   "output": null
+  },
+  {
+   "input": "https://youtube.com.example.test/watch?v=abcDEF12345",
+   "output": null
+  },
+  {
+   "input": "https://user@youtube.com/watch?v=abcDEF12345",
+   "output": null
+  },
+  {
+   "input": "https://example.test\\@youtube.com/watch?v=abcDEF12345",
+   "output": null
+  },
+  {
+   "input": "ftp://youtube.com/watch?v=abcDEF12345",
+   "output": null
+  },
+  {
+   "input": "https://www.youtube.com/watch?v=short",
+   "output": null
+  },
+  {
+   "input": "https://www.youtube.com/",
+   "output": null
+  },
+  {
+   "input": "abcDEF1234!",
+   "output": null
+  }
+ ],
+ "channel_refs": [
+  {
+   "input": "UCabcdefghijklmnopqrstuv",
+   "output": "UCabcdefghijklmnopqrstuv"
+  },
+  {
+   "input": "@example.channel",
+   "output": "@example.channel"
+  },
+  {
+   "input": "example.channel",
+   "output": "@example.channel"
+  },
+  {
+   "input": "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv/about",
+   "output": "UCabcdefghijklmnopqrstuv"
+  },
+  {
+   "input": "https://youtube.com/@ab-c_d/videos",
+   "output": "@ab-c_d"
+  },
+  {
+   "input": "",
+   "output": null
+  },
+  {
+   "input": "ab",
+   "output": null
+  },
+  {
+   "input": "@a b c",
+   "output": null
+  },
+  {
+   "input": "https://www.youtube.com/c/Name",
+   "output": null
+  },
+  {
+   "input": "https://www.youtube.com/user/Name",
+   "output": null
+  },
+  {
+   "input": "https://example.test/@name",
+   "output": null
+  },
+  {
+   "input": "https://www.youtube.com/@a%2Fb",
+   "output": null
+  },
+  {
+   "input": "https://youtu.be/@name",
+   "output": null
+  }
+ ],
+ "formats": [
+  {
+   "format": "text",
+   "snippets": [
+    {
+     "text": "First",
+     "start": 0,
+     "duration": 1.54
+    },
+    {
+     "text": "Overlaps --> next",
+     "start": 1.54,
+     "duration": 10
+    },
+    {
+     "text": "Two\nlines",
+     "start": 3661.9996,
+     "duration": 2.001
+    }
+   ],
+   "output": "First\nOverlaps --> next\nTwo\nlines"
+  },
+  {
+   "format": "srt",
+   "snippets": [
+    {
+     "text": "First",
+     "start": 0,
+     "duration": 1.54
+    },
+    {
+     "text": "Overlaps --> next",
+     "start": 1.54,
+     "duration": 10
+    },
+    {
+     "text": "Two\nlines",
+     "start": 3661.9996,
+     "duration": 2.001
+    }
+   ],
+   "output": "1\n00:00:00,000 --> 00:00:01,540\nFirst\n\n2\n00:00:01,540 --> 00:00:11,540\nOverlaps --> next\n\n3\n01:01:02,000 --> 01:01:04,001\nTwo\nlines\n"
+  },
+  {
+   "format": "webvtt",
+   "snippets": [
+    {
+     "text": "First",
+     "start": 0,
+     "duration": 1.54
+    },
+    {
+     "text": "Overlaps --> next",
+     "start": 1.54,
+     "duration": 10
+    },
+    {
+     "text": "Two\nlines",
+     "start": 3661.9996,
+     "duration": 2.001
+    }
+   ],
+   "output": "WEBVTT\n\n00:00:00.000 --> 00:00:01.540\nFirst\n\n00:00:01.540 --> 00:00:11.540\nOverlaps --&gt; next\n\n01:01:02.000 --> 01:01:04.001\nTwo\nlines\n"
+  },
+  {
+   "format": "srt",
+   "snippets": [
+    {
+     "text": "a",
+     "start": 0,
+     "duration": 5
+    },
+    {
+     "text": "b",
+     "start": 2,
+     "duration": 1
+    }
+   ],
+   "output": "1\n00:00:00,000 --> 00:00:02,000\na\n\n2\n00:00:02,000 --> 00:00:03,000\nb\n"
+  }
+ ]
+}

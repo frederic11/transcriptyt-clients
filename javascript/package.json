@@ -1,0 +1,22 @@
+{
+  "name": "transcriptyt-client",
+  "version": "0.1.0",
+  "description": "YouTube transcripts fetched from your own machine, with an opt-in fallback to the Transcriptyt API when YouTube blocks you.",
+  "keywords": ["youtube", "transcript", "captions", "subtitles"],
+  "homepage": "https://transcriptyt.com",
+  "repository": { "type": "git", "url": "git+https://github.com/frederic11/transcriptyt-clients.git", "directory": "javascript" },
+  "license": "MIT",
+  "author": "Transcriptyt",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "types": "./dist/index.d.ts",
+  "files": ["dist/"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": { "@types/node": "20.19.43", "typescript": "7.0.2" }
+}

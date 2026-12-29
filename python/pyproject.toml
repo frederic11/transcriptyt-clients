@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "transcriptyt-client"
+version = "0.1.0"
+description = "YouTube transcripts fetched from your own machine, with an opt-in fallback to the Transcriptyt API when YouTube blocks you."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["youtube-transcript-api>=1.2.3,<2", "requests>=2.31"]
+keywords = ["youtube", "transcript", "captions", "subtitles"]
+
+[project.urls]
+Homepage = "https://transcriptyt.com"
+Repository = "https://github.com/frederic11/transcriptyt-clients"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "responses>=0.25", "mypy", "types-requests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/transcriptyt_client"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
